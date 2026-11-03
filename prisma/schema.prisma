@@ -16,6 +16,7 @@ model User {
   id            Int          @id @default(autoincrement())
   name          String?
   email         String       @unique
+  passwordHash  String?      @map("password_hash")
   emailVerified DateTime?    @map("email_verified")
   image         String?
   createdAt     DateTime     @default(now()) @map("created_at")
@@ -24,6 +25,20 @@ model User {
   submissions   Submission[]
 
   @@map("users")
+}
+
+// 未登録のメールアドレスも制限するため、Userとは関連付けない。
+model LoginAttemptLimit {
+  id              Int       @id @default(autoincrement())
+  // 正規化したメールアドレスのHMAC値。メールアドレス自体は保存しない。
+  emailHmac       String    @unique @map("email_hmac")
+  failedAttempts  Int       @default(0) @map("failed_attempts")
+  windowStartedAt DateTime  @default(now()) @map("window_started_at")
+  lockedUntil     DateTime? @map("locked_until")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@map("login_attempt_limits")
 }
 
 model Problem {
