@@ -14,8 +14,11 @@ const globalForPrisma = globalThis as unknown as {
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
+    log: [],
     adapter: new PrismaPg({
       connectionString,
+      max: 10,
+      connectionTimeoutMillis: 2000,
     }),
   });
 
