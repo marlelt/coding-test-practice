@@ -4,7 +4,7 @@
 
 この文書では、コーディング試験対策アプリ固有の開発ルール、技術方針、設計上の決定事項を定義する。
 
-AI開発全体の共通原則については、`docs/ai-development/foundation.md` を参照する。
+AI開発全体の共通原則は [ai-development-common の foundation.md](https://github.com/marlelt/ai-development-common/blob/main/foundation.md) を参照する。
 
 この文書は、このプロジェクト固有のルールを管理するための基準文書として扱う。
 
@@ -614,7 +614,7 @@ Merge後は以下を行う。
 
 この連携は、ChatGPTが必要に応じて以下を実際に確認するために利用する。
 
-- リポジトリ内のAI開発基盤
+- プロジェクト内の作業指示（`AGENTS.md` など）
 - プロジェクトルール
 - 設計文書
 - Issue
@@ -639,11 +639,11 @@ GitHubへまだpushされていないローカル変更は、GitHub連携から�
 - Codexの出力
 - その他のローカル変更内容
 
-現在のチャットで共有された未pushの内容とGitHub上の内容が異なる場合は、共有された最新のローカル内容を優先する。
+このプロジェクトの作業内容について、現在のチャットで共有された未pushの内容とGitHub上の内容が異なる場合は、共有された最新のローカル内容を優先する。
 
 このGitHub連携は、このプロジェクトで実際に許可された対象リポジトリの範囲で利用する。
 
-他のリポジトリや外部サービスへのアクセスを前提としない。
+共通ルールを取得する場合は第16節に従う。その他のリポジトリや外部サービスへのアクセスを前提としない。
 
 ---
 
@@ -801,56 +801,12 @@ DDDを体系的にすべて実装することを目的にしない。
 
 ## 16. AI開発基盤
 
-このプロジェクトでは、以下のファイルをAI開発基盤として使用する。
+共通原則、標準の開発フロー、Codexへの依頼形式、レビュー基準、再利用できるナレッジは、[ai-development-common の main ブランチ](https://github.com/marlelt/ai-development-common/tree/main) を参照する。
 
-```text
-AGENTS.md
+- Codexは [AGENTS.md](../../AGENTS.md) の第5節に従い、ローカルクローンから必要な共通文書を取得する。
+- ChatGPTは [共通 workflow.md 第27.1節](https://github.com/marlelt/ai-development-common/blob/main/workflow.md#271-リポジトリ側のai開発基盤) に従い、利用可能なGitHub連携または人間が共有した文書から共通ルールを取得する。
 
-docs/
-└── ai-development/
-    ├── foundation.md
-    ├── project-rules.md
-    ├── workflow.md
-    ├── prompts.md
-    └── review-checklist.md
-
-.github/
-└── pull_request_template.md
-```
-
-各ファイルの主な役割は以下。
-
-### `AGENTS.md`
-
-Codexがリポジトリで作業を開始するときの入口として使用する。
-
-詳細なルールをすべて複製せず、必要な基準文書へ案内する。
-
-### `foundation.md`
-
-複数プロジェクトで再利用可能なAI開発の共通原則を定義する。
-
-### `project-rules.md`
-
-このプロジェクト固有の技術方針、設計方針、開発ルールを定義する。
-
-### `workflow.md`
-
-Issue開始からMerge、次Issueへの引き継ぎまでの標準開発フローを定義する。
-
-### `prompts.md`
-
-Codexへの実装、調査、レビュー、修正依頼の基本形式を定義する。
-
-### `review-checklist.md`
-
-AI生成コードをレビューする際の詳細な確認観点を定義する。
-
-人間が毎回すべての項目へチェックを付けるための作業表ではない。
-
-### `pull_request_template.md`
-
-Pull Request作成時の基本構成と、人間がMerge前に行う簡潔な最終確認を定義する。
+このプロジェクトでは、固有ルールを定める本書と、作業の入口となる `AGENTS.md` を管理する。[Pull Requestテンプレート](../../.github/pull_request_template.md) は共通版を反映し、GitHubで自動展開されるようこのリポジトリに配置する。
 
 ---
 
@@ -860,13 +816,13 @@ Pull Request作成時の基本構成と、人間がMerge前に行う簡潔な最
 
 1. 対象Issueで明示的に決定した内容
 2. `project-rules.md`
-3. `foundation.md` / `workflow.md`
+3. 共通の `foundation.md` / `workflow.md`
 4. `AGENTS.md`
 5. 一般的なベストプラクティス
 
-`prompts.md` はCodexへの依頼方法の基準として使用する。
+共通の `prompts.md` はCodexへの依頼方法の基準として使用する。
 
-`review-checklist.md` はレビュー観点の基準として使用する。
+共通の `review-checklist.md` はレビュー観点の基準として使用する。
 
 上位の決定と下位のルールが矛盾する場合は、上位を優先する。
 

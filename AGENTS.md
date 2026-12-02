@@ -69,21 +69,16 @@ Codexは最終意思決定者ではない。
 
 ## 5. 作業開始時に確認する情報
 
-Codexは、作業内容に応じて以下を確認する。
+共通ルールの正本は [ai-development-common の main ブランチ](https://github.com/marlelt/ai-development-common/tree/main) とする。Codexは、このプロジェクトのリポジトリルートを基準に `../../ai-development-common/` にあるローカルクローンを参照する。以下の共通文書とナレッジのパスは、そのクローンを基準とする。
 
-基本的な優先順序は以下。
+1. 対象Issueと [プロジェクト固有ルール](docs/ai-development/project-rules.md) を確認する。
+2. ローカルクローンのコミットが正本と一致することを確認し、`foundation.md` を実際に取得する。作業内容に応じて `workflow.md`、`prompts.md`、`review-checklist.md` の必要な箇所も確認する。
+3. `knowledge/` で作業に関連するナレッジを確認し、適用条件を現在の環境とプロジェクトのルールに照らす。
 
-1. 対象Issue
-2. `docs/ai-development/project-rules.md`
-3. `docs/ai-development/foundation.md`
-4. `docs/ai-development/workflow.md`
-5. この `AGENTS.md`
-6. 一般的なベストプラクティス
+参照できない場合の扱いは [共通 workflow.md 第27.1節](https://github.com/marlelt/ai-development-common/blob/main/workflow.md#271-リポジトリ側のai開発基盤) に従う。必要な文書を取得できない場合は、文書名と理由を報告し、その文書に依存する判断・実装・レビューを保留する。ローカル版が正本より古い場合や一致を確認できない場合は、その状態を報告する。正本を取得できず旧版を使用する場合は、使用する版と作業範囲について人間の承認を得る。ローカルの未コミット変更や未承認の変更は基準から除外し、自動で上書きしない。
 
 必要に応じて以下も確認する。
 
-- `docs/ai-development/prompts.md`
-- `docs/ai-development/review-checklist.md`
 - 関連する既存コード
 - 関連する設定ファイル
 - 関連するテスト
@@ -103,13 +98,13 @@ Codexは、作業内容に応じて以下を確認する。
 
 1. 対象Issueで明示的に決定した内容
 2. `docs/ai-development/project-rules.md`
-3. `docs/ai-development/foundation.md` / `docs/ai-development/workflow.md`
+3. 共通の `foundation.md` / `workflow.md`
 4. `AGENTS.md`
 5. 一般的なベストプラクティス
 
-`docs/ai-development/prompts.md` はCodexへの依頼方法の基準として使用する。
+共通の `prompts.md` はCodexへの依頼方法の基準として使用する。
 
-`docs/ai-development/review-checklist.md` はレビュー観点の基準として使用する。
+共通の `review-checklist.md` はレビュー観点の基準として使用する。
 
 一般的なベストプラクティスを理由に、既存の決定事項を勝手に変更しない。
 
@@ -246,7 +241,7 @@ Issueの目的達成に必要な範囲だけを変更する。
 
 ## 13. レビュー
 
-レビューを依頼された場合は、`docs/ai-development/review-checklist.md` を基準として、今回の変更に関係する観点を確認する。
+レビューを依頼された場合は、共通の `review-checklist.md` を基準として、今回の変更に関係する観点を確認する。
 
 すべての項目を機械的に確認する必要はない。
 
@@ -349,56 +344,11 @@ Mergeの最終判断は人間が行う。
 
 ## 18. AI開発基盤
 
-このリポジトリでは、以下をAI開発基盤として使用する。
+共通ルールとナレッジの取得手順は第5節を参照する。このリポジトリでは、以下のファイルを管理する。
 
-```text
-AGENTS.md
-
-docs/
-└── ai-development/
-    ├── foundation.md
-    ├── project-rules.md
-    ├── workflow.md
-    ├── prompts.md
-    └── review-checklist.md
-
-.github/
-└── pull_request_template.md
-```
-
-各文書の役割は以下。
-
-### `AGENTS.md`
-
-Codexが作業を開始するときの入口。
-
-### `foundation.md`
-
-複数プロジェクトで再利用可能なAI開発の共通原則。
-
-### `project-rules.md`
-
-このプロジェクト固有の技術方針・設計方針・開発ルール。
-
-### `workflow.md`
-
-Issue開始からMerge、次Issueへの引き継ぎまでの標準開発フロー。
-
-### `prompts.md`
-
-Codexへの実装・調査・レビュー・修正依頼の基本形式。
-
-### `review-checklist.md`
-
-AI生成コードをレビューする際の詳細な確認観点。
-
-### `pull_request_template.md`
-
-Pull Request作成時の基本構成と、人間によるMerge前の簡潔な最終確認。
-
-詳細なルールをこの `AGENTS.md` へ重複して追加しすぎない。
-
-必要な詳細は、それぞれの基準文書へ記録する。
+- `AGENTS.md` はCodexが作業を開始するときの入口。
+- [project-rules.md](docs/ai-development/project-rules.md) はプロジェクト固有の技術方針・設計方針・開発ルール。
+- [Pull Requestテンプレート](.github/pull_request_template.md) は共通版を反映し、GitHubで自動展開されるようこのリポジトリに配置する。
 
 ---
 
